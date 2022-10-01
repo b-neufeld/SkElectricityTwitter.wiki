@@ -29,6 +29,13 @@ I am still trying to confirm exactly what the reporting period is, but I _believ
 ### If the data resets at midnight, why tweet at 6am? 
 Mostly to minimize the amount of time faulty information can be out in the wild, if the bot breaks. 
 
+# What's "Other"?
+Per the above SaskPower links, "Other" includes:
+* 4 small heat recovery facilities
+* Manitoba Hydro imports
+* Small Independent Power Producers 
+* "Power that the facilities use themselves and have lost when generating"
+
 # What's a GWh? What's a MW? 
 GWh = Gigawatt-hours  
 MW = Megawatts
@@ -65,6 +72,9 @@ On another (hypothetical) ultra-calm day, it might generate on average 50 MW, fo
 
 Note that wind on the prairies has an average utilization of about 37%. 
 
+### Utilization vs. Capacity Factor
+Note that the utilization calculation does not factor in "availability" of the assets to run. It's simply actual Wh divided by theoretical max Wh. 
+
 # SaskPower's page is all in MW. Why is the tweet in GWh? 
 As someone who studied electrical engineering I find "average power flow" (MW) over time counter-intuitive. 
 
@@ -73,5 +83,5 @@ If we're reporting on power consumed over time, we have units for that: watt-hou
 I don't pay my power bill based on the average power flow, I pay based on total energy delivered! 
 
 # How's this all set up? 
-It's a super-simple script on a platform called node-red, running on my home server. I query SaskPower with an http GET, process the data returned, and fire it off to Twitter. 
+It's a simple script on a platform called node-red, running on my home server. I query SaskPower with an http GET, process the data returned, and fire it off to Twitter. 
 ![image](https://user-images.githubusercontent.com/18536548/193369002-ce526145-cee0-48ec-ab6c-df6d3c118876.png)
