@@ -5,18 +5,18 @@ I created this bot to help build awareness of the current electricity generation
 Here are some questions one might ask about @SkElectricity, roughly ordered from need-to-know basics to the geekier details. 
 
 ### Example Tweet
-> SK Electricity Supply on Sep 28, 2022:
+> SK Electricity Supply on Oct 2, 2022:
 > 
-> Source | GWh | %ofDay | %Util   
-> Coal🏭 | 29.2 | 43% | 88%   
-> NGas⛽ |  22.7 | 33% | 44%   
-> Wind🪁 | 5.3 | 8% | 35%   
-> Hydro🌊 | 8.1 | 12% | 39%   
-> Solar🌞 | 0.2 | 0% | 10%   
-> Other❓ | 2.5 | 4% | 31%
->  
-> Generated: 67.9 GWh   
-> Exported: 1.2 GWh
+> Source | GWh (%Day) | %Util
+> Coal🏭 | 30.1 (46%) | 90%
+> NGas🔥 |  24.4 (37%) | 47%
+> Wind🪁 | 1.1 (2%) | 7%
+> Hydro🌊 | 7.4 (11%) | 36%
+> Solar🌞 | 0.1 (0%) | 7%
+> Other❓ | 2.1  (3%) | 25%
+> 
+> Generated: 65.2 GWh
+> Exported: 2.6 GWh
 
 # Where does the data come from?
 Most data comes from SaskPower's [Where Your Power Comes From](https://www.saskpower.com/Our-Power-Future/Our-Electricity/Electrical-System/Where-Your-Power-Comes-From) page. To calculate utilization (explained below), I manually check SaskPower's [System Map](https://www.saskpower.com/Our-Power-Future/Our-Electricity/Electrical-System/System-Map) page to see how many megawatts (MW) of each generation type there are. 
