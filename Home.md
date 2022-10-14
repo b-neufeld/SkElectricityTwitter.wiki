@@ -58,7 +58,11 @@ Utilization is the _ratio_ of the _actual_ demand on a generator or generating s
 
 Utilization is a critical metric in understanding how much of the time a power generating station is supplying electricity. 
 
-This is easy to understand with a few examples:
+Capacity is easily visualized on some of the daily graph tweets:
+
+![image](https://user-images.githubusercontent.com/18536548/195899647-77891824-d414-4474-8ec2-02283bda86d4.png)
+
+Capacity is easy to understand with a few examples:
 
 ### Utilization Example #1
 A hypothetical coal-fired station has 300 MW of generating capacity. During the day it supplies power, on average, at the 280 MW level. The utilization of the station is 93% (280÷300). 
@@ -81,6 +85,22 @@ As someone who studied electrical engineering I find "average power flow" (MW) o
 If we're reporting on power consumed over time, we have units for that: watt-hours (kWh, GWh, etc.). 
 
 I don't pay my power bill based on the average power flow, I pay based on total energy delivered! 
+
+If SaskPower ever releases higher-frequency data (hourly or better), I would convert the bot over to MW. 
+
+# How do you calculate Carbon Intensity? 
+Starting October 18, 2022 the bot will be tweeting CO2uesday graphs showing the carbon intensity of Saskatchewan's electricity grid:
+![image](https://user-images.githubusercontent.com/18536548/195899995-23ca2d56-e7f0-4245-834b-cdd4c9f21dfb.png)
+
+I use [Electricity Maps'](https://app.electricitymaps.com/map) standard emissions factors to calculate SK emissions intensity, which [are documented here](https://github.com/electricitymaps/electricitymaps-contrib/wiki/Emission-factors).
+
+Specifically, the formula is the sum of: 
+
+`(SaskPower daily average power of generating source, MW) x (24 hours * 1000 [to convert to kWh]) x (Electricity Maps emissions factor)`
+
+**There may be significant error bars** between how SaskPower measures gCO2eq/kWh, but since they report it annually it will take a year to see if my numbers reconcile. One error will be the "Other" grouping reported by SaskPower, which contains low-emissions Manitoba Hydro imports but since it's grouped with other random sources I use the "Unknown" and perhaps unfairly-high value of 700 gCO2eq/kWh.
+
+Note also I am polling in emissions intensity from 5 other electrical grids I feel make for interesting comparisons: our neighbours in Alberta, nuclear-heavy Ontario and France, and renewables-heavy Germany and California. This data is available at higher frequency than the daily roll-ups from SaskPower. 
 
 # How's this all set up? 
 It's a simple script on a platform called node-red, running on my home server. I query SaskPower with an http GET, process the data returned, and fire it off to Twitter. 
