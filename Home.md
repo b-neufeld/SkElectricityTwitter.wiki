@@ -90,6 +90,7 @@ If SaskPower ever releases higher-frequency data (hourly or better), I would con
 
 # How do you calculate Carbon Intensity? 
 Starting October 18, 2022 the bot will be tweeting CO2uesday graphs showing the carbon intensity of Saskatchewan's electricity grid:
+
 ![image](https://user-images.githubusercontent.com/18536548/195899995-23ca2d56-e7f0-4245-834b-cdd4c9f21dfb.png)
 
 I use [Electricity Maps'](https://app.electricitymaps.com/map) standard emissions factors to calculate SK emissions intensity, which [are documented here](https://github.com/electricitymaps/electricitymaps-contrib/wiki/Emission-factors).
