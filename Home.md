@@ -99,7 +99,7 @@ Specifically, the formula is the sum of:
 
 `(SaskPower daily average power of generating source, MW) x (24 hours * 1000 [to convert to kWh]) x (Electricity Maps emissions factor)`
 
-**There may be significant error bars** between how SaskPower measures gCO2eq/kWh, but since they report it annually it will take a year to see if my numbers reconcile. One error will be the "Other" grouping reported by SaskPower, which contains low-emissions Manitoba Hydro imports but since it's grouped with other random sources I use the "Unknown" and perhaps unfairly-high value of 700 gCO2eq/kWh.
+**There may be significant error bars** between this and how SaskPower measures gCO2eq/kWh, but since SaskPower reports this metric annually it will take a year to see if my numbers reconcile. One error will be due to the "Other" grouping reported by SaskPower, which contains low-emissions Manitoba Hydro imports but since it's grouped with other random sources I use the "Unknown" and perhaps unfairly-high value of 700 gCO2eq/kWh.
 
 Note also I am polling in emissions intensity from 5 other electrical grids I feel make for interesting comparisons: our neighbours in Alberta, nuclear-heavy Ontario and France, and renewables-heavy Germany and California. This data is available at higher frequency than the daily roll-ups from SaskPower. 
 
