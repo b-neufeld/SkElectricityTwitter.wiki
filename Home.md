@@ -1,4 +1,4 @@
-Hi! Thanks for your interest in [@SkElectricity](https://twitter.com/SkElectricity) on Twitter. 
+Hi! Thanks for your interest in [@SkElectricity](https://twitter.com/SkElectricity) on Twitter and/or the interactive [skelectricity.info](https://skelectricity.info/).
 
 I created this bot to help build awareness of the current electricity generation mix in Saskatchewan. If you'd like to read more on electricity in Saskatchewan, check out my [blog posts](https://blog.brahm.ca/p/energy-posts.html) or [follow me on Twitter](https://twitter.com/brahmneufeld).
 
