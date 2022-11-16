@@ -24,6 +24,7 @@ Per the above SaskPower links, "Other" includes:
 * Manitoba Hydro imports
 * Small Independent Power Producers 
 * "Power that the facilities use themselves and have lost when generating"
+* Solar Net Metering (a SaskPower rep told me grid-scale is in "Solar", net-metering is in "Other") 
 
 # What's a GWh? What's a MW? 
 GWh = Gigawatt-hours  
@@ -69,9 +70,9 @@ Note that wind on the prairies has an average utilization of about 37%.
 Note that the utilization calculation does not factor in "availability" of the assets to run. It's simply actual Wh divided by theoretical max Wh. 
 
 # SaskPower's page is all in MW. Why is the tweet in GWh? 
-As someone who studied electrical engineering I find "average power flow" (MW) over time counter-intuitive. 
+I find "average power flow" (MW) over time counter-intuitive, especially at the daily reporting interval SaskPower currently provides. 
 
-If we're reporting on power consumed over time, we have units for that: watt-hours (kWh, GWh, etc.). 
+If we're reporting on power consumed in a time interval, we have units for that: watt-hours (kWh, GWh, etc.). 
 
 I don't pay my power bill based on the average power flow, I pay based on total energy delivered! 
 
