@@ -95,3 +95,5 @@ Note also I am polling in emissions intensity from 5 other electrical grids I fe
 # How's this all set up? 
 It's a simple script on a platform called node-red, running on my home server. I query SaskPower with an http GET, process the data returned, and fire it off to Twitter. 
 ![image](https://user-images.githubusercontent.com/18536548/193369002-ce526145-cee0-48ec-ab6c-df6d3c118876.png)
+
+Charts are rendered in Grafana. 
