@@ -5,7 +5,7 @@ I created this bot to help build awareness of the current electricity generation
 Here are some questions one might ask about @SkElectricity, roughly ordered from need-to-know basics to the geekier details. 
 
 ### Example Tweet
-> ![image](https://user-images.githubusercontent.com/18536548/197362927-ce4e082b-855d-43ca-a888-080159484104.png)
+> ![image](https://github.com/b-neufeld/SkElectricityTwitter/assets/18536548/b1c24630-fe5b-4450-96f4-c79356b344fa)
 
 # Where does the data come from?
 Most data comes from SaskPower's [Where Your Power Comes From](https://www.saskpower.com/Our-Power-Future/Our-Electricity/Electrical-System/Where-Your-Power-Comes-From) page. To calculate utilization (explained below), I manually check SaskPower's [System Map](https://www.saskpower.com/Our-Power-Future/Our-Electricity/Electrical-System/System-Map) page to see how many megawatts (MW) of each generation type there are. 
@@ -13,7 +13,7 @@ Most data comes from SaskPower's [Where Your Power Comes From](https://www.saskp
 # Why is the reporting a day and a half late? 
 If you visit [Where Your Power Comes From](https://www.saskpower.com/Our-Power-Future/Our-Electricity/Electrical-System/Where-Your-Power-Comes-From), you'll see the reporting is always at least a day late. Nothing I can do about this! 
 
-I am still trying to confirm exactly what the reporting period is, but I _believe_ when SaskPower says "here's the data on _this_ day," the data represents the period of 00:00:00 to 23:59:59. 
+Data for each day represents the period of 00:00:00 to 23:59:59 (SK Time). 
 
 ### If the data resets at midnight, why tweet at 6am? 
 Mostly to minimize the amount of time faulty information can be out in the wild, if the bot breaks. 
@@ -69,15 +69,6 @@ Note that wind on the prairies has an average utilization of about 37%.
 ### Utilization vs. Capacity Factor
 Note that the utilization calculation does not factor in "availability" of the assets to run. It's simply actual Wh divided by theoretical max Wh. 
 
-# SaskPower's page is all in MW. Why is the tweet in GWh? 
-I find "average power flow" (MW) over time counter-intuitive, especially at the daily reporting interval SaskPower currently provides. 
-
-If we're reporting on power consumed in a time interval, we have units for that: watt-hours (kWh, GWh, etc.). 
-
-I don't pay my power bill based on the average power flow, I pay based on total energy delivered! 
-
-If SaskPower ever releases higher-frequency data (hourly or better), I would convert the bot over to MW. 
-
 # How do you calculate Carbon Intensity? 
 Starting October 18, 2022 the bot will be tweeting CO2uesday graphs showing the carbon intensity of Saskatchewan's electricity grid:
 
@@ -94,7 +85,13 @@ Specifically, the formula is the sum of:
 Note also I am polling in emissions intensity from 5 other electrical grids I feel make for interesting comparisons: our neighbours in Alberta, nuclear-heavy Ontario and France, and renewables-heavy Germany and California. This data is available at higher frequency than the daily roll-ups from SaskPower. 
 
 # How's this all set up? 
-It's a simple script on a platform called node-red, running on my home server. I query SaskPower with an http GET, process the data returned, and fire it off to Twitter. 
-![image](https://user-images.githubusercontent.com/18536548/193369002-ce526145-cee0-48ec-ab6c-df6d3c118876.png)
+The central piece is a platform called Node-RED, running on my home server. I query SaskPower with an http GET, save the raw data into a time-series database called influxdb, process the data, generate a graphic with Grafana, and use Tweepy (Python Twitter tools) to send it off to Twitter. 
 
-Charts are rendered in Grafana. 
+Node-RED Data query. The http request is to SaskPower:
+
+![image](https://github.com/b-neufeld/SkElectricityTwitter/assets/18536548/3110838c-cd41-4d70-ad69-db82a887f9a1)
+
+Node-RED Tweeting flow. The http request is to my influxdb server, the image is generated and saved to disk, error-checking logic prevents mis-tweets, and finally a python script is called to push out the tweet (this is required because Twitter API changes in 2023 broke Node-RED's own Twitter toolset). 
+
+![image](https://github.com/b-neufeld/SkElectricityTwitter/assets/18536548/47cbfccf-06ef-47bf-8967-f1f0de7c62c6)
+
